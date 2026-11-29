@@ -18,13 +18,13 @@ A generative poster tool for [@basement.ldn](https://instagram.com/basement.ldn)
 ## Two modes
 
 - **For DJs** (default): the look arrives exactly as the designer sent it. DJs fill in the party, add their photo, and tweak the frame, vibe, colours (from the designer's colour presets), marks on top, effects within a small range and distortion. Fonts and layout stay as designed. **Shuffle** goes through the curated looks, **all looks** opens the full list, **♥ like** keeps favourites on that device.
-- **For designers**: the full controls, shuffle, likes and fonts. On this public site the designer mode is shown but doesn't open; it only works in the private version.
+- **For designers**: the full controls, shuffle, likes and fonts, behind a password. On this site, looks a designer sends or likes stay in their own browser until they're published to the site.
 
 The curated looks are in `DJ_BUILTIN` in `src/src.html` plus `djlooks.json`, which is synced from the private version. The public files carry no photos, and the brush-loop scans used around the date are left out (the code draws its own loops instead).
 
 ## Use
 
-Open `index.html` in any browser, or use the link above. There's nothing to install. In designer mode (private version), press **space** to shuffle, **L** to like and **X** to skip.
+Open `index.html` in any browser, or use the link above. There's nothing to install. In designer mode, press **space** to shuffle, **L** to like and **X** to skip.
 
 ## Fonts
 
