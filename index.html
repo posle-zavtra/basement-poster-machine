@@ -1594,10 +1594,10 @@ function buildModeSwitch(){const w=el('div',{id:'modesw'}),seg=el('div',{classNa
   seg.append(a,b);w.append(seg);document.getElementById('brand').after(w);
   const L=el('div',{id:'lock'}),tape='DESIGNERS ONLY ✦ LOCKED ✦ BASEMENT ✦ '.repeat(8);
   L.innerHTML=`<div class="tape t1"><span>${tape}${tape}</span></div><div class="tape t2"><span>${tape}${tape}</span></div><div class="card"><h3>LOCKED<br>AREA</h3><p>designers only · type the code</p><div class="pins"><b></b><b></b><b></b><b></b></div><button class="back">← back to the DJ mode (esc)</button></div>`;
-  const inp=el('input',{type:'password',inputMode:'numeric',autocomplete:'off',maxLength:4});L.append(inp);document.body.append(L);
+  const inp=el('input',{type:'password',inputMode:'text',autocapitalize:'none',autocomplete:'off',spellcheck:false,maxLength:4});L.append(inp);document.body.append(L);
   const card=L.querySelector('.card'),pins=[...L.querySelectorAll('.pins b')];
   const draw=()=>pins.forEach((p,i)=>{p.textContent=i<inp.value.length?'●':'';p.classList.toggle('f',i<inp.value.length);p.classList.toggle('cur',i===inp.value.length)});
-  inp.oninput=async()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,4);draw();if(inp.value.length===4){const ok=await unlock(inp.value);if(ok){closeLock();setMode('designer');status('designer mode')}else{card.classList.add('bad');setTimeout(()=>{card.classList.remove('bad');inp.value='';draw()},450)}}};
+  inp.oninput=async()=>{inp.value=inp.value.replace(/[^a-z0-9]/gi,'').slice(0,4);draw();if(inp.value.length===4){const ok=await unlock(inp.value);if(ok){closeLock();setMode('designer');status('designer mode')}else{card.classList.add('bad');setTimeout(()=>{card.classList.remove('bad');inp.value='';draw()},450)}}};
   inp.onkeydown=e=>{if(e.key==='Escape')closeLock()};L.onclick=e=>{if(e.target.closest('.back'))closeLock();else inp.focus()};
   window.openLock=()=>{inp.value='';draw();L.classList.add('open');setTimeout(()=>inp.focus(),30)};window.closeLock=()=>{L.classList.remove('open')}}
 /* ---- DJ mode: the look arrives exactly as the designer sent it. DJs get the same sections as designers,
